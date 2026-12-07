@@ -1,0 +1,62 @@
+মডেল ট্রেইনিং, ব্যাকপ্রোপাগেশন (Backpropagation), এবং Reinforcement Learning-এর অভ্যন্তরীণ গাণিতিক মেকানিক্স পুরোপুরি বোঝার জন্য যে সূক্ষ্ম বিষয়গুলো (যেমন—Jacobian, KL Divergence, Cosine Similarity, ও Numerical Stability) আগের রুটিনে বাদ পড়েছিল, সেগুলো যুক্ত করে এই পরিপূর্ণ ও আপডেটেড ৬০ দিনের রুটিনটি তৈরি করা হলো।
+
+দৈনিক ২ ঘণ্টার রুটিন ফরম্যাট
+
+• প্রথম ৪৫ মিনিট: গাণিতিক কনসেপ্ট ও অ্যালগরিদম বোঝা।
+• বাকি ১ ঘণ্টা ১৫ মিনিট: Python (NumPy ও PyTorch) দিয়ে সেই গণিত নিজে কোড করে প্রমাণ করা।
+
+১ম মাস: সম্পূর্ণ গণিত, PyTorch এবং নিজের মডেল ট্রেইনিং
+
+
+সপ্তাহ ১: Linear Algebra ও Vector Space-এর গভীর ধারণা (দিন ১ – ৭)
+
+• দিন ১-২ (Vectors & Geometry): ভেক্টর অপারেশন, L1 ও L2 Norm (Regularization-এ লাগে), এবং Cosine Similarity (Embeddings ও RAG-এ দুটি বাক্যের অর্থের মিল মাপার মূল সূত্র)।
+• দিন ৩-৫ (Matrices & Transformations): ম্যাট্রিক্স গুণন, Transpose, Inverse, Identity Matrix এবং Broadcasting (PyTorch কোডিংয়ের সবচেয়ে গুরুত্বপূর্ণ নিয়ম)।
+• দিন ৬-৭ (Decomposition): Eigenvalues ও Eigenvectors এবং SVD (Singular Value Decomposition)—মডেল ফাইন-টিউনিংয়ের LoRA টেকনিকটি মূলত ম্যাট্রিক্স ডিকম্পোজিশনের ওপরই দাঁড়িয়ে আছে।
+
+সপ্তাহ ২: Multivariable Calculus, Probability ও Information Theory (দিন ৮ – ১৪)
+
+• দিন ৮-১০ (Calculus & Gradients): Derivatives, Partial Derivatives, Gradient Vector, Chain Rule, এবং Jacobian Matrix (Neural Network-এর ভেতরে ব্যাকপ্রোপাগেশনের সময় এরর কীভাবে পেছনের লেয়ারগুলোতে ছড়ায় তা বুঝতে এটি অপরিহার্য)।
+• দিন ১১-১২ (Probability & Distributions): Bayes' Theorem, Mean, Variance, Gaussian (Normal) Distribution (মডেলের Weights ইনিশিয়ালাইজ করার জন্য), এবং Softmax Function (লজিটস থেকে সম্ভাব্যতা বের করার সূত্র)।
+• দিন ১৩-১৪ (Information Theory & Stability): Entropy, Cross-Entropy Loss (মডেল ট্রেইনিংয়ের মূল লস ফাংশন), KL Divergence (RLHF/GRPO ট্রেইনিংয়ে মডেল যেন মূল জ্ঞান হারিয়ে না ফেলে তা নিয়ন্ত্রণ করতে লাগে), এবং Log-Sum-Exp Trick (কম্পিউটারে বড় সংখ্যার Overflow ঠেকাতে)।
+
+সপ্তাহ ৩: PyTorch ও Transformer আর্কিটেকচার (দিন ১৫ – ২১)
+
+• দিন ১৫-১৭: PyTorch Tensors, GPU মেমোরি ম্যানেজমেন্ট, Autograd ইঞ্জিন, এবং হাতে-কলমে Backpropagation ও AdamW Optimizer কোড করা।
+• দিন ১৮-২১: Tokenization (BPE), Embeddings, Scaled Dot-Product Attention (এখানে কেন \(\sqrt{d_{k}}\) দিয়ে ভাগ করা হয় তার গাণিতিক ব্যাখ্যা সহ) এবং Andrej Karpathy-এর গাইড ধরে শূন্য থেকে মিনি GPT তৈরি।
+
+সপ্তাহ ৪: Supervised Fine-Tuning (SFT) ও Ollama Deployment (দিন ২২ – ৩০)
+
+• দিন ২২-২৪: Hugging Face (Transformers, Datasets) এবং LoRA / QLoRA ফাইন-টিউনিং (সপ্তাহ ১-এ শেখা ম্যাট্রিক্স র‍্যাঙ্ক বা r এবং α প্যারামিটারের প্রয়োগ)।
+• দিন ২৫-২৮: Google Colab-এর ফ্রি GPU এবং Unsloth দিয়ে Qwen2.5-3B বা Llama-3.2-3B মডেল নিজের কাস্টম ডাটাসেটে ফাইন-টিউন করা।
+• দিন ২৯-৩০: মডেলটিকে GGUF ফরম্যাটে কনভার্ট ও Quantize (4-bit) করে লোকাল Ollama-তে রান করা।
+
+২য় মাস: Reinforcement Learning (RL), Reasoning ও Agent Harness
+
+
+সপ্তাহ ৫: Reinforcement Learning-এর গণিত ও DPO (দিন ৩১ – ৩৭)
+
+• দিন ৩১-৩৩: Markov Decision Process (MDP), Policy (π), Expectation (\(\mathbb{E}\)), এবং Policy Gradient Theorem (রিওয়ার্ড বাড়ানোর জন্য মডেলের Weights কীভাবে আপডেট হয় তার ক্যালকুলাস)।
+• দিন ৩৪-৩৭: DPO (Direct Preference Optimization) এবং KL Divergence Penalty (β প্যারামিটার) ব্যবহার করে TRL লাইব্রেরি দিয়ে মডেল অ্যালাইনমেন্ট।
+
+সপ্তাহ ৬: Reasoning মডেল ও GRPO ট্রেইনিং (দিন ৩৮ – ৪৪)
+
+• দিন ৩৮-৪০: GRPO (Group Relative Policy Optimization)-এর গণিত—কীভাবে একটি গ্রুপের আউটপুটগুলোর গড় (Mean) ও পরিমিত ব্যবধান (Standard Deviation) দিয়ে Advantage (\(A_{i}\)) হিসাব করা হয়।
+• দিন ৪১-৪৪: Python-এ কাস্টম Reward Function লেখা এবং TRL-এর GRPOTrainer দিয়ে মডেলকে <think> ট্যাগের ভেতরে ধাপে ধাপে চিন্তা (Reasoning) করা শেখানো।
+
+সপ্তাহ ৭: Agent Harness ও Tool Calling সিস্টেম (দিন ৪৫ – ৫২)
+
+• দিন ৪৫-৪৮: Agent Harness আর্কিটেকচার—মডেলকে কমান্ড এক্সিকিউশন, ফাইল রিড/রাইট, এবং স্ট্রাকচার্ড JSON আউটপুট দেওয়ার ক্ষমতা দেওয়া।
+• দিন ৪৯-৫২: Self-Correction Loop তৈরি—কোড বা কুয়েরি ভুল হলে হারনেস সেই এরর ধরে মডেলকে ফিডব্যাক দেবে এবং মডেল নিজে তা সংশোধন করবে।
+
+সপ্তাহ ৮: Evaluation (Evals) ও ক্যাপস্টোন প্রজেক্ট (দিন ৫৩ – ৬০)
+
+• দিন ৫৩-৫৫: Evals & Metrics তৈরি—Pass@k ম্যাট্রিক্স এবং অটোমেটেড টেস্ট স্যুট দিয়ে মডেলের নির্ভুলতা যাচাই করা।
+• দিন ৫৬-৬০ (ফাইনাল প্রজেক্ট): নিজের ফাইন-টিউন ও RL-ট্রেইন করা মডেলটি Ollama-তে হোস্ট করে একটি পূর্ণাঙ্গ Agent Harness বানানো, যা আপনার প্রজেক্টের বাস্তব কোডিং বা ডাটাবেস সমস্যার সমাধান করতে পারে।
+
+ম্যাথ শেখার সেরা রিসোর্স (সময় বাঁচানোর জন্য)
+
+১. Linear Algebra ও Calculus: YouTube-এ 3Blue1Brown (ভিজ্যুয়াল বোঝার জন্য সেরা)।
+২. ML Math-এর গভীর ও প্র্যাকটিক্যাল বই: "Mathematics for Machine Learning" (Marc Peter Deisenroth) — এটির PDF অনলাইনে সম্পূর্ণ ফ্রি পাওয়া যায়।
+৩. কোডিংয়ের মাধ্যমে ম্যাথ: NumPy দিয়ে নিজে নিজে Matrix Multiplication, Softmax এবং Cross-Entropy ফাংশন লিখে টেস্ট করবেন, তাহলে সূত্র মুখস্থ করতে হবে না।
+আপনি কি চান আমি সপ্তাহ ১ ও ২-এর ম্যাথ কনসেপ্টগুলো (Cosine Similarity, Softmax, Cross-Entropy, KL Divergence) Python এবং NumPy দিয়ে হাতে-কলমে কোড করার একটি স্টার্টার নোটবুক (কোড স্নিপেট) এখনই লিখে দিই?
